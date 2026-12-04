@@ -1,0 +1,4 @@
+$ cd <lab code root>; env -u TMUX -u TMUX_PANE FM_HOME=$LAB env -u NO_COLOR devin --config $LAB/config/devin-primary.json -p -- 'Reply with the single word pong.'
+Firstmate on Devin: this primary is not inside a tmux or Herdr pane the daemon can supervise (no TMUX_PANE, no Herdr pane id, no FM_SUPERVISOR_TARGET). Relaunch it as `env -u NO_COLOR devin --config <path-to-primary-config.json>` from inside a tmux pane or Herdr tab in the firstmate home - see docs/configuration.md "Devin primary".
+exit=
+--- lab state entries after refusal (expect no session lock):

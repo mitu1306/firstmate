@@ -1,0 +1,9 @@
+# Hand-run ensure from a terminal outside the Devin session (not the lock owner), aimed at another pane
+$ FM_HOME=$LAB FM_SUPERVISOR_TARGET=%99 FM_SUPERVISOR_BACKEND=tmux bin/fm-devin-primary.sh ensure
+daemon pid before: 845232
+quiet daemon running: pid 845232 supervising pane %0
+exit=0
+daemon pid after: 845232
+terminal record after: tmux	fm-afk-daemon-1238207120-844676-32308-1796366665		%0	devin
+    PID STAT COMMAND
+ 845232 Ss+  bash /home/mitu/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/.fm-lab-code/bin/fm-supervise-daemon.sh

@@ -1,0 +1,24 @@
+# Primary Devin (pids 789269/789316, pane %0) SIGKILLed; daemon 845232 left running for the dead pane
+ 845232 Ss+
+terminal record: tmux	fm-afk-daemon-1238207120-844676-32308-1796366665		%0	devin
+stale lock: 789316
+fm-afk-daemon-1238207120-844676-32308-1796366665 %2 bash
+seconds from launch to replaced daemon + hook done: 5.031502335
+new daemon pid: 867070
+old daemon 845232: gone
+terminal record: tmux	fm-afk-daemon-1238207120-866158-19975-1796366818		%4	devin
+new lock owner: 865469 (devin)
+.afk mode: quiet
+fm-afk-daemon-1238207120-866158-19975-1796366818 %5 bash
+primary2 %4 devin
+[2026-12-04T13:37:10+0700] daemon starting (pid 790813); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-04T13:44:26+0700] daemon starting (pid 845232); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-04T13:46:58+0700] daemon starting (pid 867070); target=%4; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Ran hook: bash '/home/mitu/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/… (session_start)
+ ● ~/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/.fm-lab-code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Fusion · Claude Opus 5.5 ◆ SWE-2 Medium · bypass                                                                                                                      See usage and cost: /session-stats

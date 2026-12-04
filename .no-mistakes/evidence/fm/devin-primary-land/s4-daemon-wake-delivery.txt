@@ -1,0 +1,32 @@
+# Real quiet daemon delivers a custom-check wake into the idle Devin primary pane
+⠀⣴⣾⣶⡄⠀⠀⠀⠀
+⠀⠛⠿⠟⠻⣶⣾⣶⡄  Devin CLI
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Ran hook: bash '/home/mitu/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/… (session_start)
+❭ Hello captain here. Do your session start, give me a one-line status, and end the turn.
+ ✓ bin/fm-session-start.sh 2>&1 | tail -c 15000
+ ✓ Read /tmp/devin-overflows-1000/9b93c9fc/content.txt
+ ✓ Invoked skill quiet
+ ✓ bin/fm-devin-primary.sh ensure 2>&1 | tail -5
+ Captain, I'm on deck. The session lock is held, quiet mode is on and the quiet daemon is running (pid 790813). The fleet is empty, but chrome-devtools-axi and quota-axi are missing and treehouse is
+ outdated, and the startup network checks were still running.
+❭ FIRSTMATE_OP: v1 away-supervisor: Supervisor escalate (1 event(s)): check: /tmp/fm-lab.7pkLye/state/labwake.check.sh: lab wake probe: the captain asked for a ping from the custom check (pre-read;
+  re-arm not needed — watcher daemon-managed)
+ ✓ Invoked skill away-quiet-supervision
+ ✓ bin/fm-wake-drain.sh 2>&1 | tail -60
+ ✓ bin/fm-wake-drain.sh; echo "rc=$?"; ls -la state/ | head -30
+ ✓ echo "FM_HOME=$FM_HOME"; ls -la /tmp/fm-lab.7pkLye/state/; FM_HOME=/tmp/fm-lab.7pkLye bin/fm-wake-drain.sh; echo rc=$?
+ Captain, here is the ping you asked for: the custom lab wake probe ( labwake.check.sh ) fired and the quiet daemon passed it on. The wake queue was already empty when I drained it, so nothing needed
+ an ack. Nothing else needs your attention.
+ ● ~/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/.fm-lab-code
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Start the session, provide a one-line s… ─
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Fusion · Claude Opus 5.5 ◆ SWE-2 Medium · bypass                                                                                                                         Context: 59k / 1.0M tokens (6%)
+
+# daemon log:
+[2026-12-04T13:37:10+0700] daemon starting (pid 790813); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-04T13:42:11+0700] wake: check: /tmp/fm-lab.7pkLye/state/labwake.check.sh: lab wake probe: the captain asked for a ping from the custom check
+[2026-12-04T13:42:11+0700] escalate: check: /tmp/fm-lab.7pkLye/state/labwake.check.sh: lab wake probe: the captain asked for a ping from the custom check -> check: /tmp/fm-lab.7pkLye/state/labwake.check.sh: lab wake probe: the captain asked for a ping from the custom check

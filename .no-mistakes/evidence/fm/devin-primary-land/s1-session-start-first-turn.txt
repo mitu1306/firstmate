@@ -1,0 +1,26 @@
+# Devin primary first turn in lab tmux pane %0 (real devin 3000.16.16, real quiet daemon)
+⠀⣴⣾⣶⡄⠀⠀⠀⠀
+⠀⠛⠿⠟⠻⣶⣾⣶⡄  Devin CLI
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Ran hook: bash '/home/mitu/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/… (session_start)
+❭ Hello captain here. Do your session start, give me a one-line status, and end the turn.
+ ✓ bin/fm-session-start.sh 2>&1 | tail -c 15000
+ ✓ Read /tmp/devin-overflows-1000/9b93c9fc/content.txt
+ ✓ Invoked skill quiet
+ ✓ bin/fm-devin-primary.sh ensure 2>&1 | tail -5
+ Captain, I'm on deck. The session lock is held, quiet mode is on and the quiet daemon is running (pid 790813). The fleet is empty, but chrome-devtools-axi and quota-axi are missing and treehouse is
+ outdated, and the startup network checks were still running.
+ ● ~/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/.fm-lab-code
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Start the session, provide a one-line s… ─
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Fusion · Claude Opus 5.5 ◆ SWE-2 Medium · bypass                                                                                                                         Context: 56k / 1.0M tokens (6%)
+
+# state/.supervise-daemon.lock/pid: 790813
+# state/.afk-daemon-terminal: tmux	fm-afk-daemon-1238207120-790233-989-1796366229		%0	devin
+# state/.afk: quiet
+1796366385
+# daemon log:
+[2026-12-04T13:37:10+0700] daemon starting (pid 790813); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s

@@ -1,16 +1,37 @@
-== second devin --config ... launched against the same FM_HOME while primary (lock pid 2760423) runs
- ✓ Hook block: bash '/tmp/fm-lab-code.SyP27k/firstmate/bin/fm-devin-primary.sh' session-start (session_start)
-❭ Reply with the single word hello.
- ✱ Firstmate on Devin: this session could not take this home's session lock (error: another live firstmate session holds the lock (pid 2760423); operate read-only until resolved). If another firstmate
-   session owns this home, exit it first.
-❭ Reply with the single word world.
- ✱ Firstmate on Devin: this session could not take this home's session lock (error: another live firstmate session holds the lock (pid 2760423); operate read-only until resolved). If another firstmate
-   session owns this home, exit it first.
-❭ /exit
- devin -r gilded-tarantula
- resumes this session · devin -r lists recent sessions
-DEVIN_EXITED rc=0
+# Second Devin primary launched in another pane while the first session owns the lock
+⠀⣴⣾⣶⡄⠀⠀⠀⠀
+⠀⠛⠿⠟⠻⣶⣾⣶⡄  Devin CLI
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Hook block: bash '/home/mitu/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/… (session_start)
+ ● ~/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/.fm-lab-code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Fusion · Claude Opus 5.5 ◆ SWE-2 Medium · bypass                                                                                                            Press Ctrl+O to view the full thinking trace
 
-== after the second Devin exited (its SessionEnd ran):
-lock: 2760423  daemon: 2767171 (was 2767171) alive=yes target=%3
-.afk
+lock owner before/after: 789316 / 789316
+daemon pid before/after: 845232 / 845232
+terminal record: tmux	fm-afk-daemon-1238207120-844676-32308-1796366665		%0	devin
+⠀⣴⣾⣶⡄⠀⠀⠀⠀
+⠀⠛⠿⠟⠻⣶⣾⣶⡄  Devin CLI
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Hook block: bash '/home/mitu/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/… (session_start)
+❭ Reply with the single word pong. Do not run any commands.
+ ✱ Firstmate on Devin: this session could not take this home's session lock (error: another live firstmate session holds the lock (pid 789316); operate read-only until resolved). If another firstmate
+   session owns this home, exit it first.
+ ● ~/.no-mistakes/worktrees/2f33bff7d55f/01M8ZW2D6J3C6PMTC7AKZH9M9T/.fm-lab-code
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Reply with the single word pong. Do not… ─
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Fusion · Claude Opus 5.5 ◆ SWE-2 Medium · bypass                                                                                                            Press Ctrl+O to view the full thinking trace
+
+# after the refused second session quit (its SessionEnd hook ran as a non-owner):
+daemon pid: 845232
+ 845232 Ss+
+.afk: quiet
+1796366690
+lock: 789316
