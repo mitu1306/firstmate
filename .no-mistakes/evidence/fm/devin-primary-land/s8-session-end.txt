@@ -1,0 +1,10 @@
+# S8 /quit in the Devin primary runs SessionEnd, which stops the daemon it owns
+before: daemon=3819058 lock=3816045 afk=quiet
+after /quit: daemon 3819058 alive=no
+state/.afk present: no; daemon lock present: no
+## panes
+no server running on /tmp/fm-lab.MikQVR/tmux/tmux-1000/fm-lab
+## daemon log tail
+[2026-12-07T20:33:03+0700] escalate: check: rearm-resurface -> check: rearm-resurface
+[2026-12-07T20:33:31+0700] inject deferred: supervisor composer not confirmed-empty (state=unknown: composer not proven empty or pending (unrecognized screen, or harness not idle))
+[2026-12-07T20:33:31+0700] daemon shutting down

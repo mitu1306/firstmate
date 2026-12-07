@@ -1,0 +1,22 @@
+# S4 daemon wake typed into the live Devin pane and handled
+ ✓ Ran hook: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' session-start (session_start)
+❭ Reply with the single word pong. Do not run any tools.
+ pong
+❭ Reply with the single word ping. Do not run any tools.
+ ping
+ ✓ Ran hook: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' stop (stop)
+❭ FIRSTMATE_OP: v1 away-supervisor: Supervisor escalate (1 event(s)): check: rearm-resurface (pre-read; re-arm not needed — watcher daemon-managed)
+ ✓ Invoked skill away-quiet-supervision
+ Captain, noted — the daemon rearmed itself; no action needed on that wake. Still holding away posture.
+ ✱ Did you know
+   See usage and cost: /session-stats
+ ● /tmp/fm-lab.MikQVR
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Reply with pong only ─
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+SWE-2 Medium · bypass                                                                                                                                                   Context: 29k / 262k tokens (11%)
+## daemon log
+[2026-12-07T20:28:08+0700] daemon starting (pid 3763758); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-07T20:29:16+0700] daemon starting (pid 3778525); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-07T20:29:16+0700] wake: check: rearm-resurface
+[2026-12-07T20:29:17+0700] escalate: check: rearm-resurface -> check: rearm-resurface

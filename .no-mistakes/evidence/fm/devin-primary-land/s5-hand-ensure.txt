@@ -1,0 +1,7 @@
+# S5 hand-run ensure from a non-owner terminal must not replace the healthy daemon
+daemon before: 3778525 (%0)
+$ FM_HOME=$LAB FM_SUPERVISOR_TARGET=%99 FM_SUPERVISOR_BACKEND=tmux bin/fm-devin-primary.sh ensure
+quiet daemon running: pid 3778525 supervising pane %0
+rc=0
+daemon after: 3778525 (%0); alive: yes
+RESULT: unchanged

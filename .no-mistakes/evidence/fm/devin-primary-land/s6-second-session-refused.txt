@@ -1,0 +1,29 @@
+# S6 second Devin session on a home already owned by a live Devin primary
+## second pane capture
+⠀⣴⣾⣶⡄⠀⠀⠀⠀
+⠀⠛⠿⠟⠻⣶⣾⣶⡄  Devin CLI
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Hook block: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' session-start (session_start)
+ ● /tmp/fm-lab.MikQVR
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+SWE-2 Medium · bypass                                                                                                                          Set "show_hints": false in your config to hide these tips
+## lock before/after: 3762373 / 3762373
+## daemon before/after: 3778525 / 3778525 target %0
+## after submitting prompts in the refused session
+ ✓ Hook block: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' session-start (session_start)
+❭ Quote verbatim any SessionStart hook message you received, in one line. Do not run tools.
+ ✱ Firstmate on Devin: this session could not take this home's session lock (error: another live firstmate session holds the lock (pid 3762373); operate read-only until resolved). If another firstmate
+   session owns this home, exit it first.
+❭ Reply with the word pong.
+ ✱ Firstmate on Devin: this session could not take this home's session lock (error: another live firstmate session holds the lock (pid 3762373); operate read-only until resolved). If another firstmate
+   session owns this home, exit it first.
+ ● /tmp/fm-lab.MikQVR
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Quote verbatim any SessionStart hook me… ─
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+SWE-2 Medium · bypass                                                                                                                                    Type @ to mention files and add them as context
+## lock still 3762373; daemon still 3778525 target %0

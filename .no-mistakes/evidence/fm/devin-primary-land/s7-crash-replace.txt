@@ -1,0 +1,26 @@
+# S7 crashed Devin primary: the next Devin session replaces the daemon left for the dead pane
+before: lock=3762373 daemon=3778525 target=%0 mode=quiet
+kill -9 devin pids 3762228 3762373 (no SessionEnd)
+after crash: daemon 3778525 alive=yes; panes:
+  fm-afk-daemon-4079841992-3777821-16250-1796650155 %2 cmd=bash
+## new session pane %4
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Ran hook: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' session-start (session_start)
+ ● /tmp/fm-lab.MikQVR
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+SWE-2 Medium · bypass                                                                                                                               Use /bug to report a bug to the Devin CLI developers
+after: lock=3816045 (devin) daemon=3819058 alive=yes target=%4 mode=quiet
+old daemon 3778525 alive=no
+## panes
+  fm-afk-daemon-4079841992-3818090-1494-1796650381 %5 cmd=bash
+  primary2 %4 cmd=devin
+## daemon log tail
+[2026-12-07T20:29:17+0700] escalate: check: rearm-resurface -> check: rearm-resurface
+[2026-12-07T20:32:56+0700] warn: supervisor target '%0' gone; backing off 30s, will retry
+[2026-12-07T20:33:01+0700] daemon shutting down
+[2026-12-07T20:33:02+0700] daemon starting (pid 3819058); target=%4; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-07T20:33:03+0700] wake: check: rearm-resurface
+[2026-12-07T20:33:03+0700] escalate: check: rearm-resurface -> check: rearm-resurface

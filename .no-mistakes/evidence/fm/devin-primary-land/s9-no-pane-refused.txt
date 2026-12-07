@@ -1,0 +1,15 @@
+# S9 Devin primary launched with no addressable pane (TMUX_PANE/TMUX removed) is refused and takes no lock
+lock before: 3816045
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Hook block: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' session-start (session_start)
+❭ Reply with the word pong.
+ ✱ Firstmate on Devin: this primary is not inside a tmux or Herdr pane the daemon can supervise (no TMUX_PANE, no Herdr pane id, no FM_SUPERVISOR_TARGET). Relaunch it as `env -u NO_COLOR devin --
+   config <path-to-primary-config.json>` from inside a tmux pane or Herdr tab in the firstmate home - see docs/configuration.md "Devin primary".
+ ● /tmp/fm-lab.MikQVR
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Reply with the word pong. ─
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+SWE-2 Medium · bypass                                                                                                                                                   Press Ctrl+L to clear the screen
+lock after: 3816045; state/.afk: absent; daemon lock: absent

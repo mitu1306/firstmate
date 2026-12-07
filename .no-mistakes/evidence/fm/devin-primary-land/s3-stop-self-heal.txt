@@ -1,21 +1,27 @@
-== setup: daemon was torn down (state/.afk gone, no daemon lock) before this turn
-== primary pane after one turn ended
- ✓ Ran hook: bash '/tmp/fm-lab-code.SyP27k/firstmate/bin/fm-devin-primary.sh' session-start (session_start)
-❭ Reply with the single word pong and do nothing else.
+# S3 Stop hook self-heal after daemon crash (SIGKILL)
+old daemon pid: 3763758 (killed -9; fm_afk_daemon_owns_supervision reported no owner)
+## pane capture after next turn
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Ran hook: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' session-start (session_start)
+❭ Reply with the single word pong. Do not run any tools.
  pong
- ✓ Ran hook: bash '/tmp/fm-lab-code.SyP27k/firstmate/bin/fm-devin-primary.sh' stop (stop)
- ● /tmp/fm-lab-code.SyP27k/firstmate
-───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Request for a pong-only response ─
+❭ Reply with the single word ping. Do not run any tools.
+ ping
+ ✓ Ran hook: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' stop (stop)
+ ● /tmp/fm-lab.MikQVR
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Reply with pong only ─
 ❭ Ask Devin to build features, fix bugs, or work on your code
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-Adaptive · bypass                                                                                                                                                                    Context: 24k tokens
-
-== daemon log
-[2026-11-11T17:08:30+0700] daemon starting (pid 2411284); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
-[2026-11-11T17:08:56+0700] daemon shutting down
-[2026-11-11T17:09:17+0700] daemon starting (pid 2459341); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
-
-== daemon lock pid now
-2459341 bash /tmp/fm-lab-code.SyP27k/firstmate/bin/fm-supervise-daemon.sh
-== terminal record
-tmux	fm-afk-daemon-1383234160-2457532-30344-1794391755		%0	devin
+SWE-2 Medium · bypass                                                                                                                                                   Context: 28k / 262k tokens (11%)
+## new daemon
+    PID STAT COMMAND
+3778525 Ss+  bash /tmp/fm-lab.MikQVR/bin/fm-supervise-daemon.sh
+## .afk-daemon-terminal
+tmux	fm-afk-daemon-4079841992-3777821-16250-1796650155		%0	devin
+## daemon log
+[2026-12-07T20:28:08+0700] daemon starting (pid 3763758); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-07T20:29:16+0700] daemon starting (pid 3778525); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-07T20:29:16+0700] wake: check: rearm-resurface
+[2026-12-07T20:29:17+0700] escalate: check: rearm-resurface -> check: rearm-resurface

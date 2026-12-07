@@ -1,0 +1,32 @@
+# S1 live Devin primary SessionStart (devin devin 3000.16.16 (37875ab7ce1e))
+## pane capture
+ ✓ Logged in as tuan.huunguyen@theaccessgroup.com.
+ ✓ Organization: REC - Elay
+ ✓ You're all set. Run devin to get started.
+⠀⣴⣾⣶⡄⠀⠀⠀⠀
+⠀⠛⠿⠟⠻⣶⣾⣶⡄  Devin CLI
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+ Cognition Platform (Enterprise)
+ ✓ Ran hook: bash '/tmp/fm-lab.MikQVR/bin/fm-devin-primary.sh' session-start (session_start)
+ ● /tmp/fm-lab.MikQVR
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+SWE-2 Medium · bypass                                                                                                                          Set "show_hints": false in your config to hide these tips
+## lab tmux panes
+fm-afk-daemon-4079841992-3763262-1879-1796650087 %1 pid=3763758 cmd=bash
+primary %0 pid=3762228 cmd=devin
+## state/.lock owner
+    PID    PPID COMMAND
+3762373 3762228 devin
+## state/.afk
+quiet
+1796650088
+## state/.afk-daemon-terminal
+tmux	fm-afk-daemon-4079841992-3763262-1879-1796650087		%0	devin
+## daemon
+    PID STAT COMMAND
+3763758 Ss+  bash /tmp/fm-lab.MikQVR/bin/fm-supervise-daemon.sh
+## daemon log
+[2026-12-07T20:28:08+0700] daemon starting (pid 3763758); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
