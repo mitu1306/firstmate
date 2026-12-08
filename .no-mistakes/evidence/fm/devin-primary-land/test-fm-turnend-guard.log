@@ -96,6 +96,7 @@ ok - fm-turnend-guard: with away mode off, the poll-derived grace never applies
 ok - fm-turnend-guard --devin: an unhealthy daemon-supervised home blocks through JSON
 ok - fm-turnend-guard --devin: the per-turn cap bounds the loop, not stop_hook_active
 ok - fm-turnend-guard --devin: blocks are capped per prompt_id and reset on allow
+ok - fm-turnend-guard --devin: a prompt_id that rotates on every continuation stays bounded
+ok - fm-turnend-guard --devin: a payload without prompt_id stays bounded per session
 ok - fm-turnend-guard --devin: silent allow when no supervision is needed
 ok - fm-turnend-guard --devin: a live quiet daemon satisfies supervision
-exit=0

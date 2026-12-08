@@ -1,0 +1,20 @@
+[2026-12-08T13:37:57+0700] daemon starting (pid 4065614); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-08T13:37:57+0700] wake: heartbeat
+[2026-12-08T13:37:58+0700] wake force-self (FM_INJECT_SKIP): heartbeat
+[2026-12-08T13:39:13+0700] wake: check: /tmp/fm-lab.Y1hGPa/state/labping.check.sh: labping: lab wake delivery probe
+[2026-12-08T13:39:14+0700] escalate: check: /tmp/fm-lab.Y1hGPa/state/labping.check.sh: labping: lab wake delivery probe -> check: /tmp/fm-lab.Y1hGPa/state/labping.check.sh: labping: lab wake delivery probe
+[2026-12-08T13:45:33+0700] daemon starting (pid 4173724); target=%0; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-08T13:45:34+0700] wake: check: rearm-resurface
+[2026-12-08T13:45:34+0700] escalate: check: rearm-resurface -> check: rearm-resurface
+[2026-12-08T13:46:11+0700] inject deferred: supervisor composer not confirmed-empty (state=unknown: composer not proven empty or pending (unrecognized screen, or harness not idle))
+[2026-12-08T13:46:11+0700] daemon shutting down
+[2026-12-08T13:46:26+0700] daemon starting (pid 4181466); target=%2; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-08T13:46:27+0700] wake: check: rearm-resurface
+[2026-12-08T13:46:28+0700] escalate: check: rearm-resurface -> check: rearm-resurface
+[2026-12-08T13:46:47+0700] inject deferred: supervisor composer not confirmed-empty (state=unknown: composer not proven empty or pending (unrecognized screen, or harness not idle))
+[2026-12-08T13:46:47+0700] daemon shutting down
+[2026-12-08T13:46:47+0700] daemon starting (pid 4188363); target=%5; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-08T13:46:48+0700] wake: check: rearm-resurface
+[2026-12-08T13:46:49+0700] escalate: check: rearm-resurface -> check: rearm-resurface
+[2026-12-08T13:48:02+0700] wake: heartbeat
+[2026-12-08T13:48:03+0700] wake force-self (FM_INJECT_SKIP): heartbeat

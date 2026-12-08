@@ -1,0 +1,12 @@
+stale pre-state: daemon pid 4181466
+record: tmux	fm-afk-daemon-962687662-4180893-22858-1796712386		%2	claude
+after Devin SessionStart in new pane:
+daemon pid: 4188363
+record: tmux	fm-afk-daemon-962687662-4187588-22855-1796712407		%5	devin
+afk mode: quiet
+old daemon 4181466 gone
+--- daemon log tail
+[2026-12-08T13:46:47+0700] daemon shutting down
+[2026-12-08T13:46:47+0700] daemon starting (pid 4188363); target=%5; target_source=FM_SUPERVISOR_TARGET; backend=tmux; backend_source=FM_SUPERVISOR_BACKEND; afk=on; inject_skip='heartbeat'; stale_escalate=240s; batch=90s
+[2026-12-08T13:46:48+0700] wake: check: rearm-resurface
+[2026-12-08T13:46:49+0700] escalate: check: rearm-resurface -> check: rearm-resurface

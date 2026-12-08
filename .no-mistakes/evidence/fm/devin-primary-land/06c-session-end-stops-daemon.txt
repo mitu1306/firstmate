@@ -1,0 +1,6 @@
+Lab: real Devin CLI 3000.16.16 primary in pane %0, quiet daemon pid 4173724 (restarted by the Stop hook self-heal).
+Action: typed /exit in the Devin primary pane (runs the SessionEnd hook bin/fm-devin-primary.sh session-end).
+Observed 10s later:
+  panes left: primary:other %2 bash   (the fm-afk-daemon-* tmux session is gone)
+  ps -p 4173724 -> daemon 4173724 gone
+  state/.afk and state/.afk-daemon-terminal removed (quiet posture ended); state/afk-contracts archived

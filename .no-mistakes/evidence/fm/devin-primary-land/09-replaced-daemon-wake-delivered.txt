@@ -1,0 +1,50 @@
+
+⠀⣴⣾⣶⡄⠀⠀⠀⠀
+⠀⠛⠿⠟⠻⣶⣾⣶⡄  Devin CLI
+⠀⣤⣶⣦⣴⠿⢿⠿⠃  v3000.16.16
+⠀⠻⢿⠿⠃⠀⠀⠀⠀
+
+ Cognition Platform (Enterprise)
+
+ ✓ Ran hook: bash '/tmp/fm-lab-code.xVnoQS/bin/fm-devin-primary.sh' session-start (session_start)
+
+❭ FIRSTMATE_OP: v1 away-supervisor: Supervisor escalate (1 event(s)): check: rearm-resurface (pre-read; re-arm not needed — watcher daemon-managed)
+
+ ● Running command
+ └ $ bin/fm-session-start.sh
+
+❭ Allow       ← ◼◼◼◼ → Once     Exec(bin/fm-session-start.sh)
+  Bypass mode
+  Deny
+
+↑↓ select · ←→ 1-4 scope · e edit · ↵ confirm · esc cancel
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

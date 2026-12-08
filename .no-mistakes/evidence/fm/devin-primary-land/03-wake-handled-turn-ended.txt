@@ -1,0 +1,50 @@
+
+ Cognition Platform (Enterprise)
+
+ ✓ Ran hook: bash '/tmp/fm-lab-code.xVnoQS/bin/fm-devin-primary.sh' session-start (session_start)
+
+❭ Quote verbatim the SessionStart hook context you received this session. Do not run any tools; just answer and end the turn.
+
+ Captain, here is the verbatim SessionStart hook context I received this session:
+
+
+   Firstmate on Devin: lock acquired; quiet daemon running: pid 4065614 supervising pane %0. Run bin/fm-session-start.sh now, once.
+
+
+ Alongside it, the environment block:
+
+
+   Current workspace directories:
+     /tmp/fm-lab-code.xVnoQS (cwd)
+
+   Platform: linux
+   OS Version: Linux 6.6.87.2-microsoft-standard-WSL2
+   Today's date: Tuesday, 2026-12-08
+
+
+ That's the full hook context. No digest content was included - just the nudge to run  bin/fm-session-start.sh  once.
+
+❭ FIRSTMATE_OP: v1 away-supervisor: Supervisor escalate (1 event(s)): check: /tmp/fm-lab.Y1hGPa/state/labping.check.sh: labping: lab wake delivery probe (pre-read; re-arm not needed — watcher daemon-
+  managed)
+
+ ✓ Invoked skill away-quiet-supervision
+
+ Marked supervisor escalation while a daemon-managed posture may be active. First, I'll run the session-start digest I'm still owed, then reconcile.
+
+ ✓ bin/fm-session-start.sh
+ ✓ Invoked skill quiet
+
+ Quiet mode already active and daemon running. Draining the injected wake now.
+
+ ✓ bin/fm-wake-drain.sh
+
+ Wake drained — nothing queued, nothing to ack. The escalation was a daemon delivery probe confirming wakes reach this pane; delivery works and the watcher stays daemon-managed. Quiet mode holds.
+
+ ✱ Did you know
+   Press Ctrl+L to clear the screen
+
+ ● /tmp/fm-lab-code.xVnoQS
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Request to Quote SessionStart Hook Cont… ─
+❭ Ask Devin to build features, fix bugs, or work on your code
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Adaptive                                                                                                                                                                             Context: 32k tokens

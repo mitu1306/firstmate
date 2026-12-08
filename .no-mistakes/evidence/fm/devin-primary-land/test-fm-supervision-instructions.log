@@ -14,4 +14,3 @@ ok - pi-signed keeps its identity while sharing Pi's supervision protocol
 ok - grok supervision is Claude-shaped background notify with passive Stop-hook backstop
 ok - grok rendered command sources the effective x-mode config
 ok - pi supervision snippet renders the effective extension path
-exit=0
