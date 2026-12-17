@@ -1013,6 +1013,66 @@ ok - claude-named (2.1.284 (Claude Code)): real idle composer classifies empty
 ok - claude-named (2.1.284 (Claude Code)): the same idle pane read cursorless is not pending (verdict: empty)
 ```
 
+### 2026-12-07 devin 3000.16.16 titled composer through Herdr
+
+Verified on 2026-12-07 on Linux x86_64 (WSL2) against Devin CLI 3000.16.16 (37875ab7ce1e) in Herdr 0.9.5 panes of an isolated lab session, read through `fm_backend_composer_state herdr <session>:<pane>` with `FM_COMPOSER_HARNESS=devin` and the adapter's real capture.
+Devin draws the session title into the rule above its `❭` composer (`───…─── <title> ─`), in the language of the conversation, and cuts a long title to 39 characters plus `…`, while the rule below stays solid.
+Herdr supplies no cursor, so that row proves the composer's top edge only through `_fm_composer_titled_rule_row`, which accepted printable-ASCII title text only.
+Any other code point left residue, the closing rule read as an unmatched separator, and the idle composer read `unknown`, so `inject_msg` deferred every away-mode escalation to an idle Devin primary whose title was not pure ASCII, and `bin/fm-control.sh` exit refused to type `/quit`.
+
+Each title was set with `/rename <title>` on an idle pane and read before and after the fix:
+
+```text
+before   after    title
+empty    empty    (none: a fresh session's solid top rule pairs with the closing rule)
+empty    empty    fm primary
+unknown  empty    Kiểm tra worker đang chạy
+unknown  empty    Diagnose Devin notification injection f…
+unknown  empty    Kiểm tra worker đang chạy, launched without COLORTERM (placeholder in 38;5;244)
+unknown  unknown  修复 worker 状态 (wide characters)
+unknown  unknown  Kiểm tra worker, typed decomposed (combining marks)
+```
+
+The fix collapses each title code point, a printable ASCII byte or one complete UTF-8 sequence, to one column, so the width proof against the closing rule holds exactly when every code point fills one cell, as precomposed letters and `…` do.
+A title with wide characters or combining marks still reads `unknown`, the safe direction.
+
+Mid-turn the same titled pane read `unknown` before the fix and reads `empty` after it, because `❭ Guide Devin while it works` is grey placeholder text, and text typed mid-turn reads `pending`.
+`inject_msg` runs its busy guard before its composer guard, and `pane_is_busy` read busy from both Herdr's native `working` and the rendered `esc twice to interrupt` row; while typed text sat in the composer mid-turn, Herdr's native status read `idle` and the rendered row alone carried busy.
+`bin/fm-send.sh` has no busy guard on either plane, by design: steering a working agent is what it is for, and Devin handed `keep going`, typed with Enter mid-turn, to the running turn and cleared its composer.
+Its doorbell skips only on proven `pending` text, so it rang into a mid-turn titled pane before the fix (`unknown`) and still does (`empty`).
+On the typed plane the composer verdict only confirms the submit: read on a mid-turn titled Devin pane on Herdr, it was `unknown` before the fix, so a send whose text had landed could exit 1 with `verdict=unknown`, and it now reads `empty` and confirms.
+
+The daemon's real `inject_msg`, sourced with `FM_SUPERVISOR_BACKEND=herdr` and `FM_DAEMON_PRIMARY_HARNESS=devin` against the lab pane, and `bin/fm-control.sh <task> exit` on a lab task record for that pane:
+
+```text
+before, idle, Kiểm tra worker đang chạy:  inject: deferred: supervisor composer not confirmed-empty (state=unknown: composer not proven empty or pending (unrecognized screen, or harness not idle))
+before, idle, the …-cut title:            exit: error: task dvlab's composer state is 'unknown', not proven empty; refusing to type the /quit exit command because it could concatenate onto existing text. Clear the composer, then retry 'exit'
+after, idle, Kiểm tra worker đang chạy:   inject: delivered with verdict empty; Devin answered the digest
+after, mid-turn, same title:              inject: deferred: supervisor pane busy (agent mid-turn); nothing was typed
+after, idle, both one-cell titles:        exit: stopped dvlab harness=devin backend=herdr ...
+after, idle, 修复 worker 状态:              exit: error: task dvlab's composer state is 'unknown', not proven empty; ...
+```
+
+`test_matrix_claude_titled_top_rule` in `tests/fm-composer-lib.test.sh` pins precomposed and `…`-cut titles as `empty` idle and `pending` typed, and a wide, a decomposed, and a truncated-UTF-8 title as `unknown`, in both locales.
+`test_composer_state_devin_titled_frame_reads_empty` in `tests/fm-backend-herdr.test.sh` reads real idle Devin frames under a non-ASCII and a `…`-cut title through the Herdr adapter, and `test_inject_msg_herdr_devin_busy_titled_frame_defers_before_composer` in `tests/fm-daemon.test.sh` proves the busy guard defers a mid-turn frame on either busy signal alone before any composer read or keystroke.
+The composer-matrix guard's `devin-titled` arm requires both titled reads to be exactly `empty`; with the library from before the fix the same arm failed both reads with `read unknown, expected empty`:
+
+```sh
+FM_COMPOSER_MATRIX_LIVE=1 tests/fm-composer-matrix-live-e2e.test.sh
+```
+
+```text
+ok - devin-titled (devin 3000.16.16 (37875ab7ce1e), herdr 0.9.5): an idle composer under a non-ASCII session title reads empty through the Herdr adapter
+ok - devin-titled (devin 3000.16.16 (37875ab7ce1e), herdr 0.9.5): an idle composer under a title Devin cut with … reads empty through the Herdr adapter
+```
+
+Re-run on 2026-12-17 against Devin CLI 3000.17.20 (5f23852263c1) in Herdr 0.9.5, the same arm passed both titled reads:
+
+```text
+ok - devin-titled (devin 3000.17.20 (5f23852263c1), herdr 0.9.5): an idle composer under a non-ASCII session title reads empty through the Herdr adapter
+ok - devin-titled (devin 3000.17.20 (5f23852263c1), herdr 0.9.5): an idle composer under a title Devin cut with … reads empty through the Herdr adapter
+```
+
 ### 2026-09-15 codex-cli 0.154.0 idle starfield and status footer through Herdr
 
 Verified on 2026-09-15 on macOS arm64 (Darwin 25.5.0) against codex-cli 0.154.0 (model gpt-6-astra, fast mode) running as a Codex second mate inside a Herdr pane, read through Herdr's ANSI capture with its exact capability descriptor (`styled=1`, `cursor=0`, `identity=1`, `rows=20`).

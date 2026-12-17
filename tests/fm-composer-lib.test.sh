@@ -1195,8 +1195,10 @@ test_matrix_claude_titled_top_rule() {
   # predicate rejects that row, so the pair never opened, the closing rule
   # read as a lower unmatched separator, and a visibly empty composer read
   # `unknown` on every cursorless backend, refusing steers, exit, and relaunch.
+  # Devin 3000.16.16 draws the same top rule around its session title, written
+  # in the conversation's language and cut with `…` when long.
   local rule title top bottom footer screen ansi typed claude_idle
-  local scrollback short nonascii flush blank
+  local scrollback short named nonascii flush blank wide decomposed cut
   claude_idle=$(printf 'claude\tidle')
   rule='────────────────────────────────────────────────────────────'
   title=' Firstmate operational input 1790546042 '
@@ -1226,9 +1228,25 @@ test_matrix_claude_titled_top_rule() {
   # is not that composer's top edge.
   short="${rule}${title}─"$'\n❯'"$NBSP"$'\n'"$bottom"
   assert_screen "mismatched titled rule width" unknown "$CAPS_STYLED_NOID" "$short"
-  # A non-ASCII title leaves residue and refuses rather than guessing width.
-  nonascii="${rule}─── ✳ Firstmate operational input 179054604 ─"$'\n❯'"$NBSP"$'\n'"$bottom"
-  assert_screen "non-ASCII titled rule" unknown "$CAPS_STYLED_NOID" "$nonascii"
+  # Width is proven per code point: a precomposed non-ASCII title and a title
+  # cut with `…` fill one column per code point, so they prove the edge.
+  for named in ' Kiểm tra worker đang chạy · 1790546042 ' ' Firstmate operational input 179054604… '; do
+    assert_screen "titled rule '$named' idle" empty "$CAPS_STYLED" \
+      "${rule}───${named}─"$'\n❯'"$NBSP"$'\n'"$bottom"$'\n'"$footer" '' "$claude_idle"
+    assert_screen "titled rule '$named' typed" pending "$CAPS_STYLED_NOID" \
+      "${rule}───${named}─"$'\n❯ fix the login bug\n'"$bottom"$'\n'"$footer"
+  done
+  # A code point that fills two cells or none cannot prove the width: two CJK
+  # characters drawn in four cells, and the Vietnamese title above decomposed
+  # into combining marks, each span the closing rule's 104 cells with a
+  # different code point count. A UTF-8 sequence cut short stays as residue.
+  wide="${rule}─── Firstmate 操作 input 1790546042 abcdef ─"
+  decomposed="${rule}───"$' Kie\xcc\x82\xcc\x89m tra worker \xc4\x91ang cha\xcc\xa3y \xc2\xb7 1790546042 '"─"
+  cut="${rule}─── Firstmate operational input 179054604"$'\xe2\x80'" ─"
+  for nonascii in "$wide" "$decomposed" "$cut"; do
+    assert_screen "unprovable titled rule width" unknown "$CAPS_STYLED_NOID" \
+      "$nonascii"$'\n❯'"$NBSP"$'\n'"$bottom"
+  done
   # The rule must open with the strict separator's dash run.
   flush=" Firstmate operational input 1790546042 ${rule}────"$'\n❯'"$NBSP"$'\n'"$bottom"
   assert_screen "title flush at the rule's start" unknown "$CAPS_STYLED_NOID" "$flush"
@@ -1238,7 +1256,7 @@ test_matrix_claude_titled_top_rule() {
   # The untitled pair keeps its verdict alongside the new shape.
   assert_screen "untitled claude idle on herdr" empty "$CAPS_STYLED" \
     "$bottom"$'\n❯'"$NBSP"$'\n'"$bottom"$'\n'"$footer" '' "$claude_idle"
-  pass "matrix: claude's titled top rule proves an idle composer empty and a draft pending (#5601, #5558)"
+  pass "matrix: a titled top rule (claude #5601/#5558, devin) proves an idle composer empty and a draft pending, width proven per code point"
 }
 
 test_matrix_grok_144_approval_titled_bottom_border() {
