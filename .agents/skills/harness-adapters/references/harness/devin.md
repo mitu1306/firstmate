@@ -28,7 +28,8 @@ The control plane therefore invalidates the interrupted incarnation to `unknown`
 A manual keyboard cancellation outside that control plane can leave the last busy record until the next normal completion or session exit.
 An open revert picker is closed with one Esc, never Enter; the control plane does that after its own presses and refuses to type an exit command into it.
 Tool responses are not used as main-turn completion signals.
-Herdr identifies a Devin pane natively from its own screen-detection manifest, and interrupt and steering work there, but `exit` and therefore `relaunch` refuse on Herdr: its cursorless composer read answers `unknown` for Devin's frame.
+Herdr identifies a Devin pane natively from its own screen-detection manifest, and interrupt and steering work there.
+On 3000.16.16 `exit` proceeds on Herdr, and so does the exit step `relaunch` begins with, while each character of the session title Devin draws into the composer's top rule fills one cell (ASCII, precomposed accented letters, and the `…` that cuts a long title); under a title with wide characters or combining marks the cursorless composer read answers `unknown` and both refuse ([verification](../../../../../docs/verification/runtime-backends.md#2026-12-07-devin-30001616-titled-composer-through-herdr)).
 
 `../../../../../bin/fm-spawn.sh` owns autonomy, trust, typed brief delivery, color preservation, and the omission of the Claude permission-mode mapping.
 `../../../../../bin/fm-devin-config.sh` owns the private user-config snapshot and appended lifecycle hooks; the user and project configs remain vendor-owned.

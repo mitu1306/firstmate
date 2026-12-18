@@ -4426,6 +4426,45 @@ test_composer_state_grok_oversized_title_preserves_safe_verdicts() {
   pass "fm_backend_herdr_composer_state: Grok's exact title overhang is empty while pending and unproved panes remain safe"
 }
 
+# A Devin 3000.16.16 primary on Herdr, read the way the away-mode daemon's
+# composer guard reads it: fm_backend_composer_state with the harness named.
+# The composer frame is a real idle capture byte for byte (`herdr pane read
+# --source visible --format ansi`, herdr 0.9.5, every row ending CRLF); only the
+# folder name in the row above it is shortened. Devin draws its session title
+# into the composer's top rule in the conversation's language, and the title's
+# non-ASCII letters failed the titled-rule width proof, so the solid closing
+# rule read as a stale separator and every escalation to the idle primary was
+# deferred as `unknown`. A typed draft in the same frame must still defer, and
+# a title Devin cut short with `…` must read empty too.
+test_composer_state_devin_titled_frame_reads_empty() {
+  local dir log resp fb out esc=$'\033' dashes cut_dashes rule cwd top cut_top idle bottom status
+  dir="$TMP_ROOT/composer-devin-titled-frame"; mkdir -p "$dir/responses"; log="$dir/log"; resp="$dir/responses"; : > "$log"
+  printf -v dashes '%*s' 89 ''; dashes=${dashes// /─}
+  printf -v cut_dashes '%*s' 74 ''; cut_dashes=${cut_dashes// /─}
+  printf -v rule '%*s' 117 ''; rule=${rule// /─}
+  cwd=" ${esc}[0m${esc}[38;2;124;124;124m●${esc}[0m ${esc}[0m${esc}[38;2;124;124;124m~/firstmate${esc}[0m"
+  top="${esc}[0m${esc}[38;2;68;68;68m${dashes}${esc}[0m${esc}[48;2;42;42;42m ${esc}[0m${esc}[38;2;176;176;176m${esc}[48;2;42;42;42mKiểm tra worker đang chạy${esc}[0m${esc}[48;2;42;42;42m ${esc}[0m${esc}[38;2;68;68;68m─${esc}[0m"
+  cut_top="${esc}[0m${esc}[38;2;68;68;68m${cut_dashes}${esc}[0m${esc}[48;2;42;42;42m ${esc}[0m${esc}[38;2;176;176;176m${esc}[48;2;42;42;42mDiagnose Devin notification injection f…${esc}[0m${esc}[48;2;42;42;42m ${esc}[0m${esc}[38;2;68;68;68m─${esc}[0m"
+  idle="❭ ${esc}[0m${esc}[38;2;124;124;124mAsk Devin to build features, fix bugs, or work on your code${esc}[0m"
+  bottom="${esc}[0m${esc}[38;2;68;68;68m${rule}${esc}[0m"
+  status="${esc}[0m${esc}[38;2;124;124;124mFusion · Claude Opus 5.5 ◆ SWE-2 Medium · ${esc}[0m${esc}[38;2;220;220;170mbypass${esc}[0m"
+  status+="                                    ${esc}[0m${esc}[38;2;124;124;124mContext: 292k / 1.0M tokens (29%)${esc}[0m"
+  { printf '%s\r\n' "$cwd" "$top" "$idle" "$bottom"; printf '%s' "$status"; } > "$resp/1.out"
+  { printf '%s\r\n' "$cwd" "$top" '❭ typed draft' "$bottom"; printf '%s' "$status"; } > "$resp/2.out"
+  { printf '%s\r\n' "$cwd" "$cut_top" "$idle" "$bottom"; printf '%s' "$status"; } > "$resp/3.out"
+  fb=$(make_herdr_fakebin "$dir")
+  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_COMPOSER_HARNESS=devin \
+    bash -c '. "$0/bin/fm-backend.sh"; fm_backend_composer_state herdr default:w7:p2' "$ROOT" )
+  [ "$out" = empty ] || fail "an idle Devin 3000.16.16 primary whose session title is non-ASCII should read empty, got '$out'"
+  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_COMPOSER_HARNESS=devin \
+    bash -c '. "$0/bin/fm-backend.sh"; fm_backend_composer_state herdr default:w7:p2' "$ROOT" )
+  [ "$out" = pending ] || fail "a typed draft in that Devin composer frame must stay pending, got '$out'"
+  out=$( PATH="$fb:$PATH" FM_HERDR_LOG="$log" FM_HERDR_RESPONSES="$resp" FM_COMPOSER_HARNESS=devin \
+    bash -c '. "$0/bin/fm-backend.sh"; fm_backend_composer_state herdr default:w7:p2' "$ROOT" )
+  [ "$out" = empty ] || fail "a Devin 3000.16.16 composer under a title cut with … should read empty, got '$out'"
+  pass "fm_backend_composer_state (herdr): a Devin 3000.16.16 primary's titled composer frame reads empty idle and under a title cut with …, pending with a draft"
+}
+
 # Live-verified incident (2026-07-03, real grok 0.2.82 on herdr, isolated
 # session): typing "/compact" opens the completion popup; the FIRST Enter
 # closes the popup and EXPANDS the composer into an argument-hint placeholder
@@ -6694,6 +6733,7 @@ test_composer_state_real_text_is_pending
 test_composer_state_titled_box_requires_cortex_identity
 test_composer_state_non_cortex_panes_skip_identity_probe
 test_composer_state_grok_oversized_title_preserves_safe_verdicts
+test_composer_state_devin_titled_frame_reads_empty
 test_composer_state_popup_placeholder_fill_is_pending
 test_composer_state_unknown_on_capture_failure
 test_composer_state_inactive_session_fails_fast_without_server_autostart

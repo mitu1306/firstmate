@@ -979,9 +979,10 @@ _fm_composer_pi_separator_row() {  # <trimmed-row>
 
 # _fm_composer_titled_rule_row: 0 when a trimmed row is a composer rule with a
 # session title burned into it (Claude Code draws a named session's title into
-# its composer's TOP rule: `──────── <name> ─`, issues #5601 and #5558), proven
-# by collapsing to exactly the column width of <plain-rule-spaces>, the partner
-# closing rule already mapped to spaces.
+# its composer's TOP rule: `──────── <name> ─`, issues #5601 and #5558; Devin
+# 3000.16.16 draws its session title there in the conversation's language, and
+# cuts a long one with `…`), proven by collapsing to exactly the column width of
+# <plain-rule-spaces>, the partner closing rule already mapped to spaces.
 #
 # This is deliberately NOT a relaxation of _fm_composer_pi_separator_row, and
 # the two must not be merged: that predicate also feeds the pi identity
@@ -991,9 +992,13 @@ _fm_composer_pi_separator_row() {  # <trimmed-row>
 # The row must OPEN with the same 8-column dash run the strict separator
 # requires. Width is proven by comparing canonical space strings, never by
 # `${#row}`, which counts characters under UTF-8 and bytes under LC_ALL=C
-# (issue #1988). Title text is ASCII-printable only, the same boundary
-# _fm_composer_titled_bottom_ok holds; any other glyph leaves residue, and the
-# verdict stays `unknown`, the safe direction.
+# (issue #1988). Each title code point collapses to ONE space - a printable
+# ASCII byte, or one complete UTF-8 sequence walked byte-exactly under
+# LC_ALL=C - so the exact comparison holds only when every code point fills one
+# column, as precomposed letters and `…` do. A code point that fills two cells
+# or none (CJK, emoji, a combining mark) throws the collapsed width off its
+# closing rule, and a byte outside a complete sequence stays as residue; either
+# way the verdict stays `unknown`, the safe direction.
 _fm_composer_titled_rule_row() {  # <trimmed-row> <plain-rule-spaces>
   local row=$1 expected=$2 spaces
   case "$row" in
@@ -1001,7 +1006,23 @@ _fm_composer_titled_rule_row() {  # <trimmed-row> <plain-rule-spaces>
     *) return 1 ;;
   esac
   spaces=${row//─/ }
-  spaces=$(printf '%s' "$spaces" | LC_ALL=C sed 's/[!-~]/ /g')
+  spaces=$(printf '%s\n' "$spaces" | LC_ALL=C awk '
+    {
+      line = $0; out = ""; n = length(line); i = 1
+      while (i <= n) {
+        c = substr(line, i, 1); k = 0
+        if (c >= "!" && c <= "~") k = 1
+        else if (c >= "\302" && c <= "\337") k = 2
+        else if (c >= "\340" && c <= "\357") k = 3
+        else if (c >= "\360" && c <= "\364") k = 4
+        for (j = i + 1; j < i + k; j++) {
+          d = substr(line, j, 1)
+          if (d < "\200" || d > "\277") { k = 0; break }
+        }
+        if (k) { out = out " "; i += k } else { out = out c; i++ }
+      }
+      print out
+    }')
   case "$spaces" in
     *[![:space:]]*) return 1 ;;
   esac

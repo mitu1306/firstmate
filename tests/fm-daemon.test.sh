@@ -3878,6 +3878,184 @@ test_inject_msg_defers_on_dead_shell_unknown() {
   pass "inject_msg: defers on a dead-shell/unreadable composer (unknown), never typing the escalation into a shell"
 }
 
+# devin_titled_inject: one inject_msg against the real herdr adapter with the
+# scenario-driven fake from the test below on PATH. <dir> is the make_supercase
+# directory (the test lays state, fakebin, herdr.log, and agent-status out under
+# it), <frame-base> the FM_FAKE_HERDR_FRAME path prefix, and
+# <after-enter-or-empty> the agent_status the fake flips to on Enter (empty
+# disables the flip). Prints `rc=<n>` and `failure=<INJECT_LAST_FAILURE>` for
+# the caller's assertions.
+devin_titled_inject() {  # <dir> <frame-base> <after-enter-or-empty>
+  local dir=$1 frame=$2 after_enter=${3:-} rc
+  PATH="$dir/fakebin:$PATH" \
+  FM_SUPERVISOR_BACKEND=herdr FM_SUPERVISOR_TARGET="default:w7:p2" \
+  FM_DAEMON_PRIMARY_HARNESS=devin \
+  FM_INJECT_CONFIRM_RETRIES=2 FM_INJECT_CONFIRM_SLEEP=0.1 \
+  FM_FAKE_HERDR_LOG="$dir/herdr.log" FM_FAKE_HERDR_FRAME="$frame" \
+  FM_FAKE_HERDR_STATUS_FILE="$dir/agent-status" \
+  FM_FAKE_HERDR_STATUS_AFTER_ENTER="$after_enter" \
+  inject_msg "hello" "$dir/state"
+  rc=$?
+  printf 'rc=%s\nfailure=%s\n' "$rc" "$INJECT_LAST_FAILURE"
+}
+
+# A Devin 3000.16.16 primary on Herdr, mid-turn and idle, read through the real
+# Herdr adapter. The frames are live captures (herdr 0.9.5, `pane read --source
+# visible --format ansi`, CRLF rows): the session title sits in the composer's
+# top rule and `❭ Guide Devin while it works` is grey placeholder text, so a
+# mid-turn frame reads composer `empty` and only the busy guard, deciding before
+# any composer read, keeps an escalation out of it. Live, Herdr's native
+# agent_status read `idle` mid-turn while text sat in the composer, so each busy
+# signal must defer alone: the cases drive the native status and the rendered
+# busy rows apart.
+test_inject_msg_herdr_devin_busy_titled_frame_defers_before_composer() {
+  local dir state fakebin log status_file esc dashes rule
+  local top bottom status spinner busy cwd idle
+  local frame out spec label rest native
+  dir=$(make_supercase inject-herdr-devin-titled-busy)
+  state="$dir/state"
+  fakebin="$dir/fakebin"
+  afk_enter "$state"
+  log="$dir/herdr.log"
+  status_file="$dir/agent-status"
+  printf 'idle\n' > "$status_file"
+  : > "$log"
+
+  esc=$'\033'
+  printf -v dashes '%*s' 89 ''; dashes=${dashes// /─}
+  printf -v rule '%*s' 117 ''; rule=${rule// /─}
+  top="${esc}[0m${esc}[38;2;68;68;68m${dashes}${esc}[0m${esc}[48;2;42;42;42m ${esc}[0m${esc}[38;2;176;176;176m${esc}[48;2;42;42;42mKiểm tra worker đang chạy${esc}[0m${esc}[48;2;42;42;42m ${esc}[0m${esc}[38;2;68;68;68m─${esc}[0m"
+  bottom="${esc}[0m${esc}[38;2;68;68;68m${rule}${esc}[0m"
+  status="${esc}[0m${esc}[38;2;124;124;124mFusion · Claude Opus 5.5 ◆ SWE-2 Medium · ${esc}[0m${esc}[38;2;220;220;170mbypass${esc}[0m"
+  status+="                                    ${esc}[0m${esc}[38;2;124;124;124mContext: 292k / 1.0M tokens (29%)${esc}[0m"
+  spinner="${esc}[0m${esc}[38;2;255;215;135m⢀⡄${esc}[0m${esc}[38;2;124;124;124m Running tools · 6s (esc twice to interrupt)${esc}[0m"
+  busy="❭ ${esc}[0m${esc}[38;2;124;124;124mGuide Devin while it works${esc}[0m"
+  cwd=" ${esc}[0m${esc}[38;2;124;124;124m●${esc}[0m ${esc}[0m${esc}[38;2;124;124;124m~/firstmate${esc}[0m"
+  idle="❭ ${esc}[0m${esc}[38;2;124;124;124mAsk Devin to build features, fix bugs, or work on your code${esc}[0m"
+
+  # Herdr's ANSI read ends every row but the last with CRLF; its plain read
+  # carries no CR and no trailing spaces on these rows.
+  { printf '%s\r\n' "$spinner" "$top" "$busy" "$bottom"; printf '%s' "$status"; } > "$dir/busy.ansi"
+  { printf '%s\r\n' "$cwd" "$top" "$idle" "$bottom"; printf '%s' "$status"; } > "$dir/idle.ansi"
+  printf '%s\n' \
+    '⢀⡄ Running tools · 6s (esc twice to interrupt)' \
+    "${dashes} Kiểm tra worker đang chạy ─" \
+    '❭ Guide Devin while it works' \
+    "$rule" \
+    'Fusion · Claude Opus 5.5 ◆ SWE-2 Medium · bypass                                    Context: 292k / 1.0M tokens (29%)' \
+    > "$dir/busy.txt"
+  printf '%s\n' \
+    ' ● ~/firstmate' \
+    "${dashes} Kiểm tra worker đang chạy ─" \
+    '❭ Ask Devin to build features, fix bugs, or work on your code' \
+    "$rule" \
+    'Fusion · Claude Opus 5.5 ◆ SWE-2 Medium · bypass                                    Context: 292k / 1.0M tokens (29%)' \
+    > "$dir/idle.txt"
+
+  # Scenario-driven fake: answers by subcommand from the env-named files so
+  # each case can drive the native and rendered busy signals apart. Anything
+  # unlisted (including `pane process-info`) exits 1, leaving the process
+  # read `unreadable` so a native `working` stays proven busy.
+  cat > "$fakebin/herdr" <<'SH'
+#!/usr/bin/env bash
+set -u
+{
+  printf 'HERDR_SESSION=%s' "${HERDR_SESSION:-}"
+  for _a in "$@"; do printf '\x1f%s' "$_a"; done
+  printf '\n'
+} >> "${FM_FAKE_HERDR_LOG:?}"
+case "${1:-}" in
+  status)
+    [ "${2:-}" = "--json" ] || exit 1
+    printf '{"server":{"running":true}}\n'
+    exit 0 ;;
+  pane)
+    case "${2:-}" in
+      get)
+        printf '{"result":{"pane":{"pane_id":"%s"}}}\n' "${3:-}"
+        exit 0 ;;
+      read)
+        case " $* " in
+          *" --format ansi "*) cat "$FM_FAKE_HERDR_FRAME.ansi" ;;
+          *) cat "$FM_FAKE_HERDR_FRAME.txt" ;;
+        esac
+        exit 0 ;;
+      send-text) exit 0 ;;
+      send-keys)
+        for _a in "$@"; do
+          if [ "$_a" = enter ] && [ -n "${FM_FAKE_HERDR_STATUS_AFTER_ENTER:-}" ]; then
+            printf '%s\n' "$FM_FAKE_HERDR_STATUS_AFTER_ENTER" > "$FM_FAKE_HERDR_STATUS_FILE"
+          fi
+        done
+        exit 0 ;;
+      *) exit 1 ;;
+    esac ;;
+  agent)
+    [ "${2:-}" = get ] || exit 1
+    printf '{"result":{"agent":{"agent":"devin","agent_status":"%s"}}}\n' \
+      "$(cat "$FM_FAKE_HERDR_STATUS_FILE")"
+    exit 0 ;;
+  *) exit 1 ;;
+esac
+SH
+  chmod +x "$fakebin/herdr"
+
+  # (a) Divergence precondition, asserted so no case below can go vacuous:
+  # after the titled-rule fix BOTH frames classify composer empty for devin.
+  for frame in "$dir/busy" "$dir/idle"; do
+    out=$(PATH="$fakebin:$PATH" \
+      FM_FAKE_HERDR_LOG="$log" FM_FAKE_HERDR_FRAME="$frame" \
+      FM_FAKE_HERDR_STATUS_FILE="$status_file" \
+      FM_COMPOSER_HARNESS=devin \
+      fm_backend_composer_state herdr "default:w7:p2")
+    [ "$out" = empty ] \
+      || fail "divergence precondition: ${frame##*/} titled Devin frame must read composer empty, got '$out'"
+  done
+
+  # (b, c, d) The busy guard must defer on EITHER signal alone, before any
+  # composer read or keystroke: native working over the busy frame; native
+  # idle (the live shape - the native signal is lost mid-turn) while the
+  # rendered `esc twice to interrupt` / `❭ Guide Devin while it works` rows
+  # still show; and native working over the idle frame.
+  for spec in \
+    'busy frame + native working|working|busy' \
+    'busy frame + native idle|idle|busy' \
+    'idle frame + native working|working|idle'; do
+    label=${spec%%|*}
+    rest=${spec#*|}
+    native=${rest%%|*}
+    frame="$dir/${rest##*|}"
+    printf '%s\n' "$native" > "$status_file"
+    : > "$log"
+    out=$(devin_titled_inject "$dir" "$frame" "")
+    [ "$(printf '%s\n' "$out" | sed -n 's/^rc=//p')" != 0 ] \
+      || fail "$label: inject_msg must defer (non-zero) on a busy Devin pane, got: $out"
+    [ "$(printf '%s\n' "$out" | sed -n 's/^failure=//p')" = "deferred: supervisor pane busy (agent mid-turn)" ] \
+      || fail "$label: expected the busy-guard deferral, got: $out"
+    if grep -q -F $'\x1fsend-text\x1f' "$log" || grep -q -F $'\x1fsend-keys\x1f' "$log"; then
+      fail "$label: a deferred inject must never type or press a key: $(cat "$log")"
+    fi
+    if grep -F $'\x1fread\x1f' "$log" | grep -q -F -- '--format ansi'; then
+      fail "$label: the busy guard must decide before any composer (ansi) read: $(cat "$log")"
+    fi
+  done
+
+  # (e) Control: idle frame + native idle, Enter flips the fake's native
+  # status to working as a real Devin turn start does, so the guard is not
+  # vacuously always-busy and the submit confirms on the native transition.
+  printf 'idle\n' > "$status_file"
+  : > "$log"
+  out=$(devin_titled_inject "$dir" "$dir/idle" working)
+  [ "$(printf '%s\n' "$out" | sed -n 's/^rc=//p')" = 0 ] \
+    || fail "idle Devin pane should accept the inject, got: $out"
+  [ "$(grep -c -F $'\x1fsend-text\x1f' "$log")" = 1 ] \
+    || fail "the digest must be typed exactly once: $(cat "$log")"
+  grep -F $'\x1fsend-keys\x1f' "$log" | grep -q -F 'enter' \
+    || fail "a confirmed submit must press Enter: $(cat "$log")"
+
+  pass "inject_msg (herdr, devin): a mid-turn titled Devin frame whose composer reads empty is deferred by the busy guard on either busy signal before any composer read or keystroke; an idle one is delivered"
+}
+
 test_inject_msg_defers_on_unrecognized_composer_state() {
   local dir state
   dir=$(make_supercase inject-future-composer-state)
@@ -4062,6 +4240,7 @@ test_inject_msg_herdr_composer_guard_defers
 test_inject_msg_herdr_pane_gone_defers
 test_inject_msg_herdr_submits_through_backend_dispatch
 test_inject_msg_defers_on_dead_shell_unknown
+test_inject_msg_herdr_devin_busy_titled_frame_defers_before_composer
 test_inject_msg_defers_on_unrecognized_composer_state
 
 # The Claude background-task exit picker names itself on the stale reason.
